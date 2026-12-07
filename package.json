@@ -1,7 +1,7 @@
 {
   "name": "nkwacare-desktop",
   "productName": "NkwaCare",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "NkwaCare for Windows and Mac: the hospital staff system in its own window, with direct printing and automatic updates.",
   "author": "NkwaCare <support@nkwacare.app>",
   "homepage": "https://nkwacare.app",
@@ -48,8 +48,7 @@
         {
           "target": "nsis",
           "arch": [
-            "x64",
-            "ia32"
+            "x64"
           ]
         }
       ],
