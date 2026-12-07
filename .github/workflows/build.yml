@@ -34,8 +34,8 @@ jobs:
           CSC_KEY_PASSWORD: ${{ secrets.WIN_CSC_KEY_PASSWORD }}
   mac:
     if: ${{ github.event_name != 'workflow_dispatch' || inputs.platform != 'windows' }}
-    # Intel Macs have more free capacity on GitHub; the app is built "universal", so it runs on Apple-chip Macs too.
-    runs-on: macos-13
+    # Intel Mac machine (macos-13 was retired); the app is built "universal", so it runs on Apple-chip Macs too.
+    runs-on: macos-15-intel
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
