@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'self'">
+<title>Hospital address</title>
+<style>
+  body { font-family: system-ui, "Segoe UI", Arial, sans-serif; margin: 0; padding: 18px; color: #17211f; background: #fff; }
+  label { font-weight: 600; font-size: 14px; }
+  input { width: 100%; box-sizing: border-box; margin-top: 6px; padding: 9px 10px; border: 1px solid #cfd9d6; border-radius: 8px; font: inherit; }
+  p { color: #6f7f7c; font-size: 13px; margin: 6px 0 12px; }
+  .err { color: #b42318; min-height: 1em; }
+  .row { display: flex; gap: 8px; justify-content: flex-end; }
+  button { font: inherit; font-weight: 600; border-radius: 8px; padding: 8px 14px; cursor: pointer; border: 1px solid #cfd9d6; background: #fff; }
+  button.go { background: #0b5d57; color: #fff; border-color: #0b5d57; }
+</style>
+</head>
+<body>
+<form id="f">
+  <label for="a">Your hospital's NkwaCare address</label>
+  <input id="a" placeholder="ridge.nkwacare.app or portal.yourhospital.com.gh" autofocus required>
+  <p>Shown in NkwaCare under Settings → Web address.</p>
+  <div class="err" id="e"></div>
+  <div class="row"><button type="button" id="c">Cancel</button><button class="go">Use this address</button></div>
+</form>
+<script src="prompt.js"></script>
+</body>
+</html>
