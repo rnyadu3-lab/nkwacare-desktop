@@ -1,5 +1,5 @@
 # Builds the NkwaCare desktop installers on GitHub's Windows and Mac machines and publishes them as a GitHub release.
-# Start it by pushing a tag such as v1.0.0 (or with "Run workflow" on the Actions page).
+# Start it by pushing a tag such as v1.0.1, or with "Run workflow" on the Actions page (choose both, windows or mac).
 # Code signing is optional: add these repository secrets once you have certificates, and the builds are signed.
 #   Windows: WIN_CSC_LINK (base64 .pfx), WIN_CSC_KEY_PASSWORD
 #   Mac:     MAC_CSC_LINK (base64 .p12), MAC_CSC_KEY_PASSWORD, APPLE_ID, APPLE_APP_SPECIFIC_PASSWORD, APPLE_TEAM_ID
@@ -8,15 +8,18 @@ on:
   push:
     tags: ['v*']
   workflow_dispatch:
+    inputs:
+      platform:
+        description: Which installers to build
+        type: choice
+        options: [both, windows, mac]
+        default: both
 permissions:
   contents: write
 jobs:
-  build:
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [windows-latest, macos-latest]
-    runs-on: ${{ matrix.os }}
+  windows:
+    if: ${{ github.event_name != 'workflow_dispatch' || inputs.platform != 'mac' }}
+    runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -24,16 +27,23 @@ jobs:
           node-version: 22
       - run: npm install
       - run: npm run check
-      - name: Build and publish (Windows)
-        if: runner.os == 'Windows'
-        run: npx electron-builder --win --publish always
+      - run: npx electron-builder --win --publish always
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           CSC_LINK: ${{ secrets.WIN_CSC_LINK }}
           CSC_KEY_PASSWORD: ${{ secrets.WIN_CSC_KEY_PASSWORD }}
-      - name: Build and publish (Mac)
-        if: runner.os == 'macOS'
-        run: npx electron-builder --mac --publish always
+  mac:
+    if: ${{ github.event_name != 'workflow_dispatch' || inputs.platform != 'windows' }}
+    # Intel Macs have more free capacity on GitHub; the app is built "universal", so it runs on Apple-chip Macs too.
+    runs-on: macos-13
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - run: npm run check
+      - run: npx electron-builder --mac --publish always
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           CSC_LINK: ${{ secrets.MAC_CSC_LINK }}
